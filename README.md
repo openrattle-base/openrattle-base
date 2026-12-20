@@ -36,6 +36,10 @@ under a name the scan does not know.
 
 ## Build it, check it, tokenize it
 
+[Builder](https://github.com/openrattle-base/builder): describe an idea, Claude writes its core logic
+with contracts, the checker attacks it and every counterexample goes back until it holds. Free for
+everyone while one shared, hard-capped budget lasts.
+
 [Ship](https://github.com/openrattle-base/openrattle) takes a project from the playground to a token
 on Base through [basepad](https://basepad.si), which locks all of the supply as liquidity. Shake then
 reads the locker on chain and shows the lock. basepad and OpenRattle are built by the same team.
@@ -87,6 +91,7 @@ FAIL  midpoint: panics: arithmetic overflow in u32
 
 - [x] L0 checker, playground, receipt format, skills, registry contract with tests
 - [x] Shake: read-only scan of any contract on Base, with locked-liquidity checks for basepad launches
+- [x] Builder: idea to contract-checked code with Claude, under a hard-capped shared budget
 - [x] Ship: from the playground to a token on Base through basepad
 - [ ] Registry on Base Sepolia, then Base; “Record on Base” switched on
 - [ ] The first 100 community receipts, each reproducible from the registry page
