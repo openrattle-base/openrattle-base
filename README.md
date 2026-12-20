@@ -1,0 +1,88 @@
+<p align="center"><img src="logo.svg" width="72" height="72" alt="OpenRattle"></p>
+<h1 align="center">OpenRattle</h1>
+<p align="center"><strong>“It runs” is not a receipt.</strong><br>Open tooling on Base for stating what AI-written code must do, trying to break it, and recording the result.</p>
+
+---
+
+AI writes most of the code now. [Rattle](https://github.com/anthropics/rattle), Anthropic's research
+language, shows where that leads: programs whose `requires` and `ensures` contracts are *proved*, all
+the way down to the bytes that run on x86. It is a research preview that needs x86-64 Linux and a
+long build.
+
+OpenRattle is the open, Base-native layer around that idea: a playground you can use in ten
+seconds, a receipt format that anyone can reproduce, a registry contract for Base, and skills that
+teach agents the loop.
+
+> [!WARNING]
+> **Independent project.** Not affiliated with, endorsed by or sponsored by Anthropic or Base.
+> Rattle belongs to Anthropic; we do not own it or speak for it. The playground is not the Rattle
+> compiler, a receipt is **not a proof**, and everything here is unaudited.
+
+## Repositories
+
+| Repository | What it is | Status |
+|---|---|---|
+| [openrattle](https://github.com/openrattle-base/openrattle) | The site and playground. Static, runs the check in your browser | Built |
+| [checker](https://github.com/openrattle-base/checker) | The L0 bounded checker, the `openrattle` CLI and the receipt format | Built, 18 tests |
+| [receipts](https://github.com/openrattle-base/receipts) | `ProofReceiptRegistry` for Base: no owner, no fee, no upgrade key | Built, 25 tests, **not deployed** |
+| [skills](https://github.com/openrattle-base/skills) | Agent Skills: write contracts, run the loop, prepare a receipt, never sign | Built |
+
+## How it works
+
+```rattle
+#[total]
+pub fn midpoint(lo: u32, hi: u32) -> u32
+    requires { lo <= hi }
+    ensures { lo <= result && result <= hi }
+{
+    (lo + hi) / 2
+}
+```
+
+```
+FAIL  midpoint: panics: arithmetic overflow in u32
+      counterexample: lo = 1, hi = 4294967295
+```
+
+1. **Contract.** Say what callers must give and what they get.
+2. **Check.** The checker runs boundary values and thousands of seeded inputs; small input spaces
+   are run in full.
+3. **Receipt.** Source hash, checker version, seed and verdict, hashed with keccak256. Same input,
+   same hash, on any machine.
+4. **Record.** The hash goes into a permissionless registry on Base. Anyone can rerun the check and
+   catch a forged receipt.
+
+## Receipt levels
+
+| Level | What ran | Status |
+|---|---|---|
+| **L0** bounded | The OpenRattle checker on a Rattle-looking subset | Built |
+| **L1** AI-assisted | A model drafts contracts and repairs code against the checker in a loop | Planned |
+| **L2** toolchain | The real `rattle` toolchain, pinned to a commit, in a reproducible Linux build | Planned |
+
+## Why Base
+
+- **Cheap enough to record every check**, not only the showcase ones. A receipt is two hashes and a
+  few flags.
+- **Agents already hold wallets there.** An agent that can pay can also leave a record of what it
+  checked before it shipped.
+- **Room to build on Base's own pieces**: receipts mirrored as attestations, gas sponsored for
+  first-time users, and receipts that an agent can attach to what it deploys. These are plans, not
+  features.
+
+## Roadmap
+
+- [x] L0 checker, playground, receipt format, skills, registry contract with tests
+- [ ] Registry on Base Sepolia, then Base; “Record on Base” switched on
+- [ ] The first 100 community receipts, each reproducible from the registry page
+- [ ] L1 AI-assisted loop
+- [ ] Attestation mirror and sponsored receipts
+- [ ] L2 receipts from the real Rattle toolchain
+- [ ] $ORATTLE: quota for hosted runners, receipt sponsorship pool, light governance
+
+## The token
+
+$ORATTLE is planned as a coordination and access token for this tooling. **It is not launched and
+has no contract.** Its address will appear here and on the site at the same time; anything using
+the name before that is not ours. It is not a claim on Rattle or on Anthropic, not an investment
+product, and comes with no promise of price or return.
