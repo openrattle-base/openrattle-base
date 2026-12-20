@@ -37,8 +37,8 @@ under a name the scan does not know.
 ## Build it, check it, tokenize it
 
 [Builder](https://github.com/openrattle-base/builder): describe an idea, Claude writes its core logic
-with contracts, the checker attacks it and every counterexample goes back until it holds. Free for
-everyone while one shared, hard-capped budget lasts.
+with contracts, the checker attacks it and every counterexample goes back until it holds. Everyone gets
+three builds, free: a draft and two rounds of changes, then launch.
 
 [Ship](https://github.com/openrattle-base/openrattle) takes a project from the playground to a token
 on Base through [basepad](https://basepad.si), which locks all of the supply as liquidity. Shake then
