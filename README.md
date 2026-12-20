@@ -41,8 +41,8 @@ with contracts, the checker attacks it and every counterexample goes back until 
 three builds, free: a draft and two rounds of changes, then launch.
 
 [Ship](https://github.com/openrattle-base/openrattle) takes a project from the playground to a token
-on Base through [basepad](https://basepad.si), which locks all of the supply as liquidity. Shake then
-reads the locker on chain and shows the lock. basepad and OpenRattle are built by the same team.
+on Base through [Clanker](https://clanker.world), signed in your own wallet, with a link back to the
+code in the token's metadata. Clanker is a separate project.
 
 ## How it works
 
@@ -90,19 +90,19 @@ FAIL  midpoint: panics: arithmetic overflow in u32
 ## Roadmap
 
 - [x] L0 checker, playground, receipt format, skills, registry contract with tests
-- [x] Shake: read-only scan of any contract on Base, with locked-liquidity checks for basepad launches
+- [x] Shake: read-only scan of any contract on Base, with locked-liquidity checks
 - [x] Builder: idea to contract-checked code with Claude, under a hard-capped shared budget
-- [x] Ship: from the playground to a token on Base through basepad
+- [x] Ship: from the playground to a token on Base through Clanker
 - [ ] Registry on Base Sepolia, then Base; “Record on Base” switched on
 - [ ] The first 100 community receipts, each reproducible from the registry page
 - [ ] L1 AI-assisted loop
 - [ ] Attestation mirror and sponsored receipts
 - [ ] L2 receipts from the real Rattle toolchain
-- [ ] $ORATTLE: quota for hosted runners, receipt sponsorship pool, light governance
+- [ ] $RATTLE: quota for hosted runners, receipt sponsorship pool, light governance
 
 ## The token
 
-$ORATTLE is planned as a coordination and access token for this tooling. **It is not launched and
+$RATTLE is planned as a coordination and access token for this tooling. **It is not launched and
 has no contract.** Its address will appear here and on the site at the same time; anything using
 the name before that is not ours. It is not a claim on Rattle or on Anthropic, not an investment
 product, and comes with no promise of price or return.
