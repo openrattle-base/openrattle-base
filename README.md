@@ -34,6 +34,12 @@ whether it can mint, block, pause or change fees. Read-only, no wallet. It is a 
 bytecode, not an audit: a function can exist and never be used against you, and a trap can hide
 under a name the scan does not know.
 
+## Build it, check it, tokenize it
+
+[Ship](https://github.com/openrattle-base/openrattle) takes a project from the playground to a token
+on Base through [basepad](https://basepad.si), which locks all of the supply as liquidity. Shake then
+reads the locker on chain and shows the lock. basepad and OpenRattle are built by the same team.
+
 ## How it works
 
 ```rattle
@@ -80,7 +86,8 @@ FAIL  midpoint: panics: arithmetic overflow in u32
 ## Roadmap
 
 - [x] L0 checker, playground, receipt format, skills, registry contract with tests
-- [x] Shake: read-only scan of any contract on Base
+- [x] Shake: read-only scan of any contract on Base, with locked-liquidity checks for basepad launches
+- [x] Ship: from the playground to a token on Base through basepad
 - [ ] Registry on Base Sepolia, then Base; “Record on Base” switched on
 - [ ] The first 100 community receipts, each reproducible from the registry page
 - [ ] L1 AI-assisted loop
