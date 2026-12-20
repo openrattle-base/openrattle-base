@@ -22,10 +22,17 @@ teach agents the loop.
 
 | Repository | What it is | Status |
 |---|---|---|
-| [openrattle](https://github.com/openrattle-base/openrattle) | The site and playground. Static, runs the check in your browser | Built |
+| [openrattle](https://github.com/openrattle-base/openrattle) | The site, the playground and **Shake**, a read-only scan of any Base contract. Static, runs in your browser | Built |
 | [checker](https://github.com/openrattle-base/checker) | The L0 bounded checker, the `openrattle` CLI and the receipt format | Built, 18 tests |
 | [receipts](https://github.com/openrattle-base/receipts) | `ProofReceiptRegistry` for Base: no owner, no fee, no upgrade key | Built, 25 tests, **not deployed** |
 | [skills](https://github.com/openrattle-base/skills) | Agent Skills: write contracts, run the loop, prepare a receipt, never sign | Built |
+
+## Shake before you ape
+
+Paste any contract on Base and see what rattles: who owns it, whether its code can be swapped, and
+whether it can mint, block, pause or change fees. Read-only, no wallet. It is a heuristic over the
+bytecode, not an audit: a function can exist and never be used against you, and a trap can hide
+under a name the scan does not know.
 
 ## How it works
 
@@ -73,6 +80,7 @@ FAIL  midpoint: panics: arithmetic overflow in u32
 ## Roadmap
 
 - [x] L0 checker, playground, receipt format, skills, registry contract with tests
+- [x] Shake: read-only scan of any contract on Base
 - [ ] Registry on Base Sepolia, then Base; “Record on Base” switched on
 - [ ] The first 100 community receipts, each reproducible from the registry page
 - [ ] L1 AI-assisted loop
