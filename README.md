@@ -1,5 +1,4 @@
-<p align="center"><img src="logo.svg" width="72" height="72" alt="OpenRattle"></p>
-<h1 align="center">OpenRattle</h1>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="wordmark-dark.svg"><img src="wordmark-light.svg" width="420" alt="OpenRattle"></picture></p>
 <p align="center"><strong>“It runs” is not a receipt.</strong><br>Open tooling on Base for stating what AI-written code must do, trying to break it, and recording the result.</p>
 
 ---
@@ -14,7 +13,7 @@ seconds, a receipt format that anyone can reproduce, a registry contract for Bas
 teach agents the loop.
 
 > [!WARNING]
-> **Independent project.** Not affiliated with, endorsed by or sponsored by Anthropic or Base.
+> **Independent project.** Not affiliated with, endorsed by or sponsored by Anthropic.
 > Rattle belongs to Anthropic; we do not own it or speak for it. The playground is not the Rattle
 > compiler, a receipt is **not a proof**, and everything here is unaudited.
 
@@ -22,7 +21,9 @@ teach agents the loop.
 
 | Repository | What it is | Status |
 |---|---|---|
-| [openrattle](https://github.com/openrattle-base/openrattle) | The site, the playground and **Shake**, a read-only scan of any Base contract. Static, runs in your browser | Built |
+| [openrattle.dev](https://openrattle.dev) | The site, the playground and **Shake**, a read-only scan of any Base contract. Static, runs in your browser | Live |
+| [builder](https://github.com/openrattle-base/builder) | Idea to contract-checked code with Claude, three builds per visitor | Live |
+| [launcher](https://github.com/openrattle-base/launcher) | Free token launches on Base through Clanker: the relayer pays the gas, the wallet you name is the creator. x402 for agents | Live |
 | [checker](https://github.com/openrattle-base/checker) | The L0 bounded checker, the `openrattle` CLI and the receipt format | Built, 18 tests |
 | [receipts](https://github.com/openrattle-base/receipts) | `ProofReceiptRegistry` for Base: no owner, no fee, no upgrade key | Built, 25 tests, **not deployed** |
 | [skills](https://github.com/openrattle-base/skills) | Agent Skills: write contracts, run the loop, prepare a receipt, never sign | Built |
@@ -40,9 +41,10 @@ under a name the scan does not know.
 with contracts, the checker attacks it and every counterexample goes back until it holds. Everyone gets
 three builds, free: a draft and two rounds of changes, then launch.
 
-[Ship](https://github.com/openrattle-base/openrattle) takes a project from the playground to a token
-on Base through [Clanker](https://clanker.world), signed in your own wallet, with a link back to the
-code in the token's metadata. Clanker is a separate project.
+[Ship](https://openrattle.dev/ship) takes a project from the playground to a token on Base through
+[Clanker](https://clanker.world). Launching is free: you name the wallet that should own the token,
+our [relayer](https://github.com/openrattle-base/launcher) pays the gas, and all creator rewards go to
+that wallet. Clanker is a separate project.
 
 ## How it works
 
