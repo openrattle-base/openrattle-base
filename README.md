@@ -100,11 +100,19 @@ FAIL  midpoint: panics: arithmetic overflow in u32
 - [ ] L1 AI-assisted loop
 - [ ] Attestation mirror and sponsored receipts
 - [ ] L2 receipts from the real Rattle toolchain
-- [ ] $RATTLE: quota for hosted runners, receipt sponsorship pool, light governance
+- [x] $RATTLE launched on Base through Clanker
+- [x] Free launches: the relayer pays the gas, creator rewards stay with the user
+- [ ] $RATTLE uses: quota for hosted runners, receipt sponsorship pool, light governance
 
 ## The token
 
-$RATTLE is planned as a coordination and access token for this tooling. **It is not launched and
-has no contract.** Its address will appear here and on the site at the same time; anything using
-the name before that is not ours. It is not a claim on Rattle or on Anthropic, not an investment
-product, and comes with no promise of price or return.
+$RATTLE is live on Base. This is the only contract that is ours:
+
+`0xE103f172387c19f515E605d4fb64dA1dBe0DCcCC`
+
+[Clanker](https://www.clanker.world/clanker/0xE103f172387c19f515E605d4fb64dA1dBe0DCcCC) · [Basescan](https://basescan.org/token/0xE103f172387c19f515E605d4fb64dA1dBe0DCcCC) · [Token page](https://openrattle.dev/token)
+
+Launched on 21 December 2026 through Clanker, paired with ANTc. Fair launch: no presale and nothing
+set aside for anyone, the team included. Other tokens use this name, so check the address, not the
+name. It is not a claim on Rattle or on Anthropic, not an investment product, and comes with no
+promise of price or return.
