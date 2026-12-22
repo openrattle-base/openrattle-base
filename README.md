@@ -23,7 +23,8 @@ teach agents the loop.
 |---|---|---|
 | [openrattle.dev](https://openrattle.dev) | The site, the playground and **Shake**, a read-only scan of any Base contract. Static, runs in your browser | Live |
 | [builder](https://github.com/openrattle-base/builder) | Idea to contract-checked code with Claude, three builds per visitor | Live |
-| [launcher](https://github.com/openrattle-base/launcher) | Free token launches on Base through Clanker: the relayer pays the gas, the wallet you name is the creator. x402 for agents | Live |
+| [launcher](https://github.com/openrattle-base/launcher) | Free token launches on Base through Clanker: the relayer pays the gas, the wallet that signs is the creator. x402 for agents | Live |
+| [mcp](https://github.com/openrattle-base/mcp) | MCP server at `https://openrattle.dev/mcp`: any agent can check contracts and launch a token | Live |
 | [checker](https://github.com/openrattle-base/checker) | The L0 bounded checker, the `openrattle` CLI and the receipt format | Built, 18 tests |
 | [receipts](https://github.com/openrattle-base/receipts) | `ProofReceiptRegistry` for Base: no owner, no fee, no upgrade key | Built, 25 tests, **not deployed** |
 | [skills](https://github.com/openrattle-base/skills) | Agent Skills: write contracts, run the loop, prepare a receipt, never sign | Built |
